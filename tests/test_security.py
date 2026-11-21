@@ -1,11 +1,12 @@
 """Security regression tests for the wh40k-list-builder scripts (audit follow-up).
 
-Run:  python -m unittest discover -s tests -v   (standard library only)
+Run:  python -B -m unittest discover -s tests -v   (standard library only)
 Most tests are offline; only TestRealData needs the BSData cache.
 """
 import io
 import os
 import sys
+sys.dont_write_bytecode = True  # no __pycache__ next to the scripts (keeps the repo clean)
 import tempfile
 import unittest
 import zipfile

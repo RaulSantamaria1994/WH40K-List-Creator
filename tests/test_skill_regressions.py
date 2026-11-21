@@ -1,6 +1,6 @@
 """Regression tests for the audit findings of the wh40k-list-builder skill.
 
-Run:  python -m unittest discover -s tests -v
+Run:  python -B -m unittest discover -s tests -v
 Needs the BSData cache (downloaded on first use; honours $WH40K_DATA_DIR). Standard library only.
 """
 import json
@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+sys.dont_write_bytecode = True  # no __pycache__ next to the scripts (keeps the repo clean)
 import unittest
 from pathlib import Path
 

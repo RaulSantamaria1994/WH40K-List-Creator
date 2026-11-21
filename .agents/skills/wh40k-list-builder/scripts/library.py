@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+sys.dont_write_bytecode = True  # no __pycache__ next to the scripts (keeps the repo clean)
 import time
 from pathlib import Path
 

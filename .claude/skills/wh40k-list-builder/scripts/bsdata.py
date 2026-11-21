@@ -29,6 +29,7 @@ import shutil
 import stat
 import subprocess
 import sys
+sys.dont_write_bytecode = True  # no __pycache__ next to the scripts (keeps the repo clean)
 import unicodedata
 
 for _s in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252

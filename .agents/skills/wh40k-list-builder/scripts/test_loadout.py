@@ -9,6 +9,7 @@ Run after updating the BSData cache:  python3 test_loadout.py [--quick]
 Exit code 1 if a known case fails.
 """
 import sys
+sys.dont_write_bytecode = True  # no __pycache__ next to the scripts (keeps the repo clean)
 import time
 from pathlib import Path
 

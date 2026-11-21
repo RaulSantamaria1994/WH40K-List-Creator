@@ -33,6 +33,7 @@ import json
 import math
 import re
 import sys
+sys.dont_write_bytecode = True  # no __pycache__ next to the scripts (keeps the repo clean)
 from collections import Counter
 from pathlib import Path
 
