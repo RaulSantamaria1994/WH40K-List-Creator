@@ -48,7 +48,7 @@ MAX_ZIP_BYTES = 200 * 1024 * 1024        # download cap (the real archive is ~15
 MAX_UNPACKED_BYTES = 1024 * 1024 * 1024  # zip-bomb guard
 MAX_ZIP_FILES = 20000
 RETRY_AFTER = 600                         # seconds to wait before retrying a failed update
-COMPILER_VERSION = 18
+COMPILER_VERSION = 19
 
 PTS = "51b2-306e-1021-d207"
 DETACHMENT_POINTS = "82ae-1066-5107-6ae0"
@@ -927,11 +927,12 @@ def leader_targets(abilities):
     txt = abilities.get("Leader") or abilities.get("Support")  # Support characters list their bodyguards too
     if not txt:
         return []
+    txt = re.sub(r"[*^]+", "", txt)  # markdown emphasis in some catalogues ("- **^^Zoanthropes^^**")
     m = re.search(r"following units?:\s*(.*)", txt, re.I)
     if not m:
         return []
     part = re.split(r"\.\s|You can attach|Note", m.group(1))[0]
-    items = [clean(x).strip(" .■") for x in re.split(r",|■|\n|•", part)]
+    items = [clean(x).strip(" .■-") for x in re.split(r",|■|\n|•|\s-\s|^-\s", part)]
     return [i.title() if i.isupper() else i for i in items if i and len(i) < 60]
 
 

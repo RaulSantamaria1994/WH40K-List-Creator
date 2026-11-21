@@ -517,7 +517,7 @@ def check(spec):
         paid = sorted({o["name"] for o in u.get("options", []) if o.get("pts") and o["name"] not in gear_names
                        and not o.get("enhancement_slot")
                        and not any(o["name"] in g.get("choices", []) and g["group"] in taken_groups for g in u["options"])})
-        if paid:
+        if paid and not isinstance(entry.get("composition"), list):  # a line composition names every choice
             warnings.append(f"{u['name']}: paid options not in its wargear text: " + ", ".join(
                 f"{n} (+{next(o['pts'] for o in u['options'] if o.get('name') == n)})" for n in paid))
         cost = p + extra + enh_pts + gear_pts
